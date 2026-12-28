@@ -1,0 +1,71 @@
+:root {
+  --reading-accent: rgb(137, 172, 118);
+  --reading-control: rgb(70, 101, 126);
+}
+
+@media (max-width:1024px) {
+  #dm #dmFirstContainer #dm_content .reading-prose[id] {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 24px !important;
+    padding: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+  }
+  #dm #dmFirstContainer #dm_content .reading-prose[id] p,
+  #dm #dmFirstContainer #dm_content .reading-prose[id] p span {
+    font-size: 16px !important;
+    line-height: 1.65 !important;
+    letter-spacing: 0 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto;
+  }
+  #dm #dmFirstContainer #dm_content .reading-prose[id] p {
+    margin: 0 0 16px !important;
+    max-width: 65ch !important;
+  }
+  #dm #dmFirstContainer #dm_content .reading-prose[id] details {
+    display: block;
+    margin: 0 !important;
+    position: relative;
+  }
+  #dm #dmFirstContainer #dm_content .reading-prose[id] summary {
+    cursor: pointer;
+    color: var(--reading-control);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    padding: 10px 0;
+    width: fit-content;
+    border-bottom: 2px solid var(--reading-accent);
+  }
+  #dm #dmFirstContainer #dm_content .reading-prose[id] summary:focus-visible {
+    outline: 2px solid var(--reading-accent);
+    outline-offset: 4px;
+  }
+  #dm #dmFirstContainer #dm_content .reading-prose[id] details[open] {
+    padding-bottom: 48px;
+  }
+  #dm #dmFirstContainer #dm_content .reading-prose[id] details[open] summary {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+  }
+}
+
+@media print {
+  .reading-prose details > :not(summary) { display: block !important; }
+  .reading-prose summary { display: none !important; }
+  .reading-prose details[open] { padding-bottom: 0 !important; }
+}

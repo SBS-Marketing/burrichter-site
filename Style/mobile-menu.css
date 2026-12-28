@@ -1,0 +1,129 @@
+:root {
+  --mobile-menu-surface: rgb(137, 172, 118);
+  --mobile-menu-foreground: hsl(0 0% 100%);
+}
+
+@media (max-width: 767px) {
+  #dm #hamburger-header-container[data-scroll-hidden] {
+    position: fixed !important;
+    top: 0 !important;
+    background: transparent !important;
+  }
+  #dm #hamburger-header-container #mobile-hamburger-header,
+  #dm #hamburger-header-container:not([data-menu-open="true"]) #layout-drawer-hamburger {
+    transition: translate 220ms ease, visibility 220ms ease;
+  }
+  #dm #hamburger-header-container[data-scroll-hidden="true"] #mobile-hamburger-header,
+  #dm #hamburger-header-container[data-scroll-hidden="true"]:not([data-menu-open="true"]) #layout-drawer-hamburger {
+    translate: 0 -110%;
+    visibility: hidden;
+  }
+  #dm #hamburger-header-container[data-menu-open="true"] #layout-drawer-hamburger {
+    visibility: visible;
+    translate: none;
+  }
+}
+
+#dm #hamburger-header-container,
+#dm #hamburger-header-container #mobile-hamburger-header,
+#dm #hamburger-header-container #mobile-hamburger-header:not(.scroll-responder_set),
+#dm #hamburger-header-container #mobile-hamburger-header .dmRespRow,
+#dm #hamburger-header-container #mobile-hamburger-header .dmRespCol {
+  background: var(--mobile-menu-surface) !important;
+}
+
+#dm #hamburger-header-container #mobile-hamburger-drawer.layout-drawer {
+  background: var(--mobile-menu-surface) !important;
+  color: var(--mobile-menu-foreground) !important;
+  padding: 48px 20px 16px !important;
+  position: fixed !important;
+  top: 0 !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  justify-content: flex-start !important;
+}
+
+#dm #hamburger-header-container[data-menu-open="true"] #layout-drawer-hamburger {
+  position: fixed !important;
+  top: 10px !important;
+  transform: none !important;
+}
+
+#dm #mobile-hamburger-drawer .dmRespRow,
+#dm #mobile-hamburger-drawer .dmRespCol {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+}
+
+#dm #mobile-hamburger-drawer .middleDrawerRow {
+  display: none !important;
+}
+
+#dm #mobile-hamburger-drawer .main-navigation {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#dm #mobile-hamburger-drawer .unifiednav__item,
+#dm #mobile-hamburger-drawer .nav-item-text {
+  color: var(--mobile-menu-foreground) !important;
+  opacity: 1 !important;
+  font-size: 18px !important;
+  line-height: 1.4 !important;
+}
+
+#dm #mobile-hamburger-drawer .unifiednav__item {
+  padding: 12px 0 !important;
+}
+
+#dm #mobile-hamburger-drawer .dmButtonLink {
+  background: var(--mobile-menu-surface) !important;
+  color: var(--mobile-menu-foreground) !important;
+  border: 1px solid var(--mobile-menu-foreground) !important;
+  box-shadow: none !important;
+  margin: 16px 0 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+#dm #mobile-hamburger-drawer .dmButtonLink .text {
+  color: var(--mobile-menu-foreground) !important;
+  font-size: 14px !important;
+}
+
+@keyframes mobile-menu-slide-in {
+  from { translate: -100% 0; }
+  to { translate: 0 0; }
+}
+
+@keyframes mobile-menu-item-in {
+  from { opacity: 0; translate: -18px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+#dm #mobile-hamburger-drawer[data-menu-open="true"] {
+  animation: mobile-menu-slide-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#dm #mobile-hamburger-drawer[data-menu-open="true"] .unifiednav__item-wrap {
+  animation: mobile-menu-item-in 280ms ease-out both;
+  animation-delay: 100ms;
+}
+
+#dm #mobile-hamburger-drawer[data-menu-open="true"] .unifiednav__item-wrap:nth-child(2) { animation-delay: 145ms; }
+#dm #mobile-hamburger-drawer[data-menu-open="true"] .unifiednav__item-wrap:nth-child(3) { animation-delay: 190ms; }
+#dm #mobile-hamburger-drawer[data-menu-open="true"] .unifiednav__item-wrap:nth-child(4) { animation-delay: 235ms; }
+#dm #mobile-hamburger-drawer[data-menu-open="true"] .unifiednav__item-wrap:nth-child(5) { animation-delay: 280ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  #dm #hamburger-header-container #mobile-hamburger-header,
+  #dm #hamburger-header-container #layout-drawer-hamburger {
+    transition: none !important;
+  }
+  #dm #mobile-hamburger-drawer[data-menu-open="true"],
+  #dm #mobile-hamburger-drawer[data-menu-open="true"] .unifiednav__item-wrap {
+    animation: none !important;
+  }
+}
