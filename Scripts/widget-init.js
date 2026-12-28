@@ -182,7 +182,7 @@
 
   // ── 4. CONTACT FORM ───────────────────────────────────────────────────────
   // Use the existing practice mail service; never route inquiries via the old SBS worker.
-  var CONTACT_SERVICE_URL = 'https://uzoercrvmelqmhcskvrl.supabase.co/functions/v1/send-contact';
+  var CONTACT_SERVICE_URL = 'https://burrichter-contact-form.jolly-fire-baf9.workers.dev';
 
   function initContactForm() {
     var form = document.querySelector('.dmform');
